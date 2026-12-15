@@ -3,3 +3,5 @@ uvicorn==0.31.0
 openai
 python-dotenv
 pymilvus==2.6.18
+llama-index-core
+llama-index-readers-file
