@@ -13,18 +13,25 @@ function App() {
   }
 
   async function sendMessage() {
-    const response = await fetch('/api/ai_search/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message }),
-    })
+    setIsSending(true)
 
-    const data = await response.json()
-    setAnswer(data.answer)
+    try {
+      const response = await fetch('/api/ai_search/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message }),
+      })
+
+      const data = await response.json()
+      setAnswer(data.answer)
+    } finally {
+      setIsSending(false)
+    }
   }
 
   const [message, setMessage] = useState('')
   const [answer, setAnswer] = useState('')
+  const [isSending, setIsSending] = useState(false)
 
   return (
     <>
@@ -45,7 +52,9 @@ function App() {
           onChange={(event) => setMessage(event.target.value)}
         />
       </label>
-      <button onClick={sendMessage}>发送</button>
+      <button onClick={sendMessage} disabled={isSending}>
+        {isSending ? '正在生成…' : '发送'}
+      </button>
       {answer && <p>回答：{answer}</p>}
       <button onClick={checkBackend}>检查后端</button>
       <div className="card">
