@@ -12,6 +12,19 @@ function App() {
     console.log(data)
   }
 
+  async function sendMessage() {
+    const response = await fetch('/api/ai_search/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message }),
+    })
+
+    const data = await response.json()
+    setAnswer(data.answer)
+  }
+
+  const [message, setMessage] = useState('')
+  const [answer, setAnswer] = useState('')
 
   return (
     <>
@@ -24,6 +37,16 @@ function App() {
         </a>
       </div>
       <h1>Yanban</h1>
+
+      <label>
+        请输入问题
+        <input
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
+        />
+      </label>
+      <button onClick={sendMessage}>发送</button>
+      {answer && <p>回答：{answer}</p>}
       <button onClick={checkBackend}>检查后端</button>
       <div className="card">
         <button onClick={() => setCount((count) => count + 1)}>

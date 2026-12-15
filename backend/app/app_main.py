@@ -1,11 +1,11 @@
 from fastapi import FastAPI
-from router import health_rt
+from router import health_rt, ai_search_rt
 
 app=FastAPI()
 
 
 app.include_router(health_rt.router)
-
+app.include_router(ai_search_rt.router)
 
 
 if __name__=='__main__':
